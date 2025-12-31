@@ -1,0 +1,1129 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎊 2026 元旦快乐 - 烟花盛宴 🎊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a15;
+            overflow: hidden;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* 星空背景 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at bottom, #1a1a3e 0%, #0a0a15 100%);
+        }
+
+        .stars::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 230px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 350px 50px, #fff, transparent),
+                radial-gradient(2px 2px at 420px 180px, rgba(255,255,255,0.8), transparent);
+            background-size: 500px 200px;
+            animation: twinkle 5s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* 右上角专属标签 */
+        .top-right-label {
+            position: fixed;
+            top: 15px;
+            right: 80px;
+            z-index: 100;
+            text-align: right;
+            pointer-events: none;
+        }
+
+        .fairy-title {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: #ff69b4;
+            text-shadow: 
+                0 0 10px rgba(255, 105, 180, 0.8),
+                0 0 20px rgba(255, 105, 180, 0.6),
+                0 0 30px rgba(255, 105, 180, 0.4);
+            animation: fairyGlow 2s ease-in-out infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .fairy-title .fairy-icon {
+            font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+            animation: floatFairy 3s ease-in-out infinite;
+        }
+
+        .exclusive-tag {
+            font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+            color: #ffd700;
+            text-shadow: 
+                0 0 8px rgba(255, 215, 0, 0.8),
+                0 0 15px rgba(255, 215, 0, 0.5);
+            margin-top: 5px;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        .exclusive-tag .star {
+            display: inline-block;
+            animation: rotateStar 3s linear infinite;
+        }
+
+        @keyframes fairyGlow {
+            from {
+                text-shadow: 
+                    0 0 10px rgba(255, 105, 180, 0.8),
+                    0 0 20px rgba(255, 105, 180, 0.6);
+                filter: brightness(1);
+            }
+            to {
+                text-shadow: 
+                    0 0 15px rgba(255, 182, 193, 0.9),
+                    0 0 30px rgba(255, 182, 193, 0.7),
+                    0 0 45px rgba(255, 105, 180, 0.5);
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes floatFairy {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @keyframes rotateStar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bottom-title {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            padding: 20px 20px 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+        }
+
+        .year {
+            font-size: clamp(4rem, 15vw, 8rem);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf63, #4ecdc4, #a855f7, #ff6b6b);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            line-height: 1.1;
+            letter-spacing: 0.05em;
+        }
+
+        /* 倒计时样式 */
+        .countdown-container {
+            margin: 15px 0;
+        }
+
+        .countdown-label {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            color: #ffd93d;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 217, 61, 0.6);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(8px, 3vw, 20px);
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: clamp(8px, 2vw, 15px) clamp(12px, 3vw, 20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-width: clamp(50px, 12vw, 80px);
+        }
+
+        .countdown-value {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(78, 205, 196, 0.6);
+            line-height: 1.2;
+        }
+
+        .countdown-unit {
+            font-size: clamp(0.6rem, 2vw, 0.9rem);
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 3px;
+        }
+
+        .countdown-separator {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #ffd93d;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .countdown-finished {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #ffd93d;
+            text-shadow: 
+                0 0 10px rgba(255, 217, 61, 0.8),
+                0 0 20px rgba(255, 217, 61, 0.6),
+                0 0 30px rgba(255, 217, 61, 0.4);
+            animation: celebrate 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes celebrate {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .title {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            color: #fff;
+            text-shadow: 
+                0 0 10px #ff6b6b,
+                0 0 20px #ff6b6b,
+                0 0 40px #ff6b6b,
+                0 0 80px #ff6b6b;
+            animation: glow 2s ease-in-out infinite alternate;
+            margin: 10px 0;
+        }
+
+        .blessing {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: #ffd93d;
+            text-shadow: 0 0 15px rgba(255, 217, 61, 0.6);
+            margin-top: 8px;
+        }
+
+        .hint {
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 12px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b, 0 0 40px #ff6b6b;
+                filter: brightness(1);
+            }
+            to { 
+                text-shadow: 0 0 15px #ffd93d, 0 0 30px #ffd93d, 0 0 60px #ffd93d;
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .lantern {
+            position: fixed;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            animation: swing 3s ease-in-out infinite;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(255, 100, 50, 0.5));
+        }
+
+        .lantern:nth-child(1) { top: 2%; left: 3%; animation-delay: 0s; }
+        .lantern:nth-child(2) { top: 3%; right: 3%; animation-delay: 0.7s; }
+        .lantern:nth-child(3) { top: 1%; left: 22%; animation-delay: 1.4s; font-size: clamp(1.5rem, 4vw, 2.5rem); }
+        .lantern:nth-child(4) { top: 2%; right: 22%; animation-delay: 2.1s; font-size: clamp(1.5rem, 4vw, 2.5rem); }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-12deg) translateY(0); }
+            50% { transform: rotate(12deg) translateY(-5px); }
+        }
+
+        .sound-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sound-btn:hover, .sound-btn:active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .sound-btn.muted { 
+            opacity: 0.4;
+        }
+
+        /* 首次点击提示 */
+        .start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .start-overlay h2 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: #ffd93d;
+            margin-bottom: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .start-overlay p {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: #fff;
+            opacity: 0.8;
+        }
+
+        .start-overlay .tap-icon {
+            font-size: 4rem;
+            margin: 30px 0;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .ripple {
+            position: fixed;
+            border: 3px solid rgba(255, 215, 0, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: rippleAnim 0.5s ease-out forwards;
+            z-index: 5;
+        }
+
+        @keyframes rippleAnim {
+            from { width: 0; height: 0; opacity: 1; }
+            to { width: 120px; height: 120px; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 开始提示 -->
+    <div class="start-overlay" id="startOverlay">
+        <h2>🎆 2026 元旦快乐 🎆</h2>
+        <div class="tap-icon">👆</div>
+        <p>点击屏幕开始烟花表演</p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.6;">（请开启声音获得最佳体验）</p>
+    </div>
+
+    <!-- 星空背景 -->
+    <div class="stars"></div>
+
+    <!-- 烟花画布 -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- 雪花画布 -->
+    <canvas id="snow"></canvas>
+
+    <!-- 灯笼 -->
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+
+    <!-- 右上角专属标签 -->
+    <div class="top-right-label">
+        <div class="fairy-title">
+            <span class="fairy-icon">🧚‍♀️</span>
+            <span>仙女下凡</span>
+            <span class="fairy-icon">✨</span>
+        </div>
+        <div class="exclusive-tag">
+            <span class="star">⭐</span>
+            小小不生气
+            <span class="star">⭐</span>
+        </div>
+    </div>
+
+    <!-- 底部标题 -->
+    <div class="bottom-title">
+        <div class="year">2026</div>
+        
+        <!-- 倒计时 -->
+        <div class="countdown-container">
+            <div class="countdown-label">🎯 距离 2026 元旦还有</div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">00</span>
+                    <span class="countdown-unit">天</span>
+                </div>
+                <span class="countdown-separator">:</span>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-unit">时</span>
+                </div>
+                <span class="countdown-separator">:</span>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-unit">分</span>
+                </div>
+                <span class="countdown-separator">:</span>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-unit">秒</span>
+                </div>
+            </div>
+        </div>
+        
+        <h1 class="title">🎊 元旦快乐 🎊</h1>
+        <p class="blessing">🐴 马年大吉 · 万事如意 · 阖家幸福 🧧</p>
+        <p class="hint">👆 点击或滑动屏幕放烟花</p>
+    </div>
+
+    <!-- 音效开关 -->
+    <button class="sound-btn" id="soundBtn">🔊</button>
+
+    <script>
+        // ============ 初始化 ============
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        const snowCanvas = document.getElementById('snow');
+        const snowCtx = snowCanvas.getContext('2d');
+        const startOverlay = document.getElementById('startOverlay');
+        
+        let isStarted = false;
+        let soundEnabled = true;
+        let audioContext = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // ============ 倒计时系统 ============
+        const targetDate = new Date('2026-01-01T00:00:00');
+        const countdownContainer = document.getElementById('countdown');
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                // 倒计时结束
+                countdownContainer.innerHTML = '<div class="countdown-finished">🎉 2026 新年快乐！🎉</div>';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        // 初始化倒计时并每秒更新
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ============ 雪花系统 ============
+        class Snowflake {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * snowCanvas.width;
+                this.y = Math.random() * -snowCanvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speed = Math.random() * 1.5 + 0.5;
+                this.wind = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.6 + 0.4;
+                this.swing = Math.random() * 2;
+                this.swingSpeed = Math.random() * 0.02 + 0.01;
+                this.angle = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.angle += this.swingSpeed;
+                this.x += this.wind + Math.sin(this.angle) * this.swing * 0.5;
+                this.y += this.speed;
+
+                if (this.y > snowCanvas.height + 10) {
+                    this.reset();
+                    this.y = -10;
+                }
+
+                if (this.x > snowCanvas.width + 10) {
+                    this.x = -10;
+                } else if (this.x < -10) {
+                    this.x = snowCanvas.width + 10;
+                }
+            }
+
+            draw() {
+                snowCtx.beginPath();
+                snowCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                snowCtx.fill();
+                
+                if (this.size > 2) {
+                    const gradient = snowCtx.createRadialGradient(
+                        this.x, this.y, 0,
+                        this.x, this.y, this.size * 2
+                    );
+                    gradient.addColorStop(0, `rgba(255, 255, 255, ${this.opacity * 0.3})`);
+                    gradient.addColorStop(1, 'transparent');
+                    snowCtx.beginPath();
+                    snowCtx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+                    snowCtx.fillStyle = gradient;
+                    snowCtx.fill();
+                }
+            }
+        }
+
+        const snowflakes = [];
+        const snowflakeCount = 150;
+
+        for (let i = 0; i < snowflakeCount; i++) {
+            const snowflake = new Snowflake();
+            snowflake.y = Math.random() * snowCanvas.height;
+            snowflakes.push(snowflake);
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            
+            snowflakes.forEach(snowflake => {
+                snowflake.update();
+                snowflake.draw();
+            });
+            
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        // ============ 音效系统 ============
+        function initAudio() {
+            if (audioContext) return true;
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                return true;
+            } catch (e) {
+                console.log('音频初始化失败');
+                return false;
+            }
+        }
+
+        function createNoiseBuffer(duration, type = 'white') {
+            const sampleRate = audioContext.sampleRate;
+            const bufferSize = sampleRate * duration;
+            const buffer = audioContext.createBuffer(2, bufferSize, sampleRate);
+            
+            for (let channel = 0; channel < 2; channel++) {
+                const data = buffer.getChannelData(channel);
+                let lastOut = 0;
+                
+                for (let i = 0; i < bufferSize; i++) {
+                    if (type === 'white') {
+                        data[i] = Math.random() * 2 - 1;
+                    } else if (type === 'pink') {
+                        const white = Math.random() * 2 - 1;
+                        data[i] = (lastOut + (0.02 * white)) / 1.02;
+                        lastOut = data[i];
+                        data[i] *= 3.5;
+                    } else if (type === 'brown') {
+                        const white = Math.random() * 2 - 1;
+                        data[i] = (lastOut + (0.02 * white)) / 1.02;
+                        lastOut = data[i];
+                        data[i] *= 10;
+                    }
+                }
+            }
+            return buffer;
+        }
+
+        function playExplosionSound(sizeIndex) {
+            if (!soundEnabled || !audioContext) return;
+
+            const now = audioContext.currentTime;
+            const size = (sizeIndex + 1) / 5;
+            const baseDuration = 0.8 + size * 1.2;
+            const volume = 0.25 + size * 0.35;
+
+            const impact = audioContext.createBufferSource();
+            impact.buffer = createNoiseBuffer(0.15, 'white');
+
+            const impactFilter = audioContext.createBiquadFilter();
+            impactFilter.type = 'lowpass';
+            impactFilter.frequency.setValueAtTime(2000, now);
+            impactFilter.frequency.exponentialRampToValueAtTime(200, now + 0.15);
+
+            const impactGain = audioContext.createGain();
+            impactGain.gain.setValueAtTime(volume * 1.2, now);
+            impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+            impact.connect(impactFilter);
+            impactFilter.connect(impactGain);
+            impactGain.connect(audioContext.destination);
+            impact.start(now);
+            impact.stop(now + 0.15);
+
+            const boom = audioContext.createBufferSource();
+            boom.buffer = createNoiseBuffer(baseDuration, 'brown');
+
+            const boomFilter = audioContext.createBiquadFilter();
+            boomFilter.type = 'lowpass';
+            boomFilter.frequency.setValueAtTime(300 + size * 200, now);
+            boomFilter.frequency.exponentialRampToValueAtTime(80, now + baseDuration);
+            boomFilter.Q.value = 1;
+
+            const boomGain = audioContext.createGain();
+            boomGain.gain.setValueAtTime(0, now);
+            boomGain.gain.linearRampToValueAtTime(volume, now + 0.02);
+            boomGain.gain.setValueAtTime(volume * 0.7, now + 0.1);
+            boomGain.gain.exponentialRampToValueAtTime(0.001, now + baseDuration);
+
+            boom.connect(boomFilter);
+            boomFilter.connect(boomGain);
+            boomGain.connect(audioContext.destination);
+            boom.start(now);
+            boom.stop(now + baseDuration);
+
+            const mid = audioContext.createBufferSource();
+            mid.buffer = createNoiseBuffer(0.4, 'pink');
+
+            const midFilter = audioContext.createBiquadFilter();
+            midFilter.type = 'bandpass';
+            midFilter.frequency.value = 800;
+            midFilter.Q.value = 0.5;
+
+            const midGain = audioContext.createGain();
+            midGain.gain.setValueAtTime(volume * 0.5, now);
+            midGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+            mid.connect(midFilter);
+            midFilter.connect(midGain);
+            midGain.connect(audioContext.destination);
+            mid.start(now);
+            mid.stop(now + 0.4);
+
+            const crackleCount = Math.floor(8 + size * 25);
+            for (let i = 0; i < crackleCount; i++) {
+                const delay = 0.02 + Math.random() * baseDuration * 0.9;
+                const crackleTime = now + delay;
+
+                const crackle = audioContext.createBufferSource();
+                crackle.buffer = createNoiseBuffer(0.01 + Math.random() * 0.03, 'white');
+
+                const crackleFilter = audioContext.createBiquadFilter();
+                crackleFilter.type = 'highpass';
+                crackleFilter.frequency.value = 3000 + Math.random() * 4000;
+
+                const crackleGain = audioContext.createGain();
+                const crackleVol = 0.03 + Math.random() * 0.08;
+                crackleGain.gain.setValueAtTime(crackleVol, crackleTime);
+                crackleGain.gain.exponentialRampToValueAtTime(0.001, crackleTime + 0.04);
+
+                crackle.connect(crackleFilter);
+                crackleFilter.connect(crackleGain);
+                crackleGain.connect(audioContext.destination);
+                crackle.start(crackleTime);
+                crackle.stop(crackleTime + 0.05);
+            }
+
+            if (size > 0.5) {
+                const echoDelay = 0.25 + Math.random() * 0.15;
+                const echo = audioContext.createBufferSource();
+                echo.buffer = createNoiseBuffer(0.6, 'brown');
+
+                const echoFilter = audioContext.createBiquadFilter();
+                echoFilter.type = 'lowpass';
+                echoFilter.frequency.value = 200;
+
+                const echoGain = audioContext.createGain();
+                echoGain.gain.setValueAtTime(0, now + echoDelay);
+                echoGain.gain.linearRampToValueAtTime(volume * 0.2, now + echoDelay + 0.05);
+                echoGain.gain.exponentialRampToValueAtTime(0.001, now + echoDelay + 0.6);
+
+                echo.connect(echoFilter);
+                echoFilter.connect(echoGain);
+                echoGain.connect(audioContext.destination);
+                echo.start(now + echoDelay);
+                echo.stop(now + echoDelay + 0.6);
+            }
+
+            if (size > 0.8) {
+                const reverbDelay = 0.5 + Math.random() * 0.3;
+                const reverb = audioContext.createBufferSource();
+                reverb.buffer = createNoiseBuffer(1.0, 'brown');
+
+                const reverbFilter = audioContext.createBiquadFilter();
+                reverbFilter.type = 'lowpass';
+                reverbFilter.frequency.value = 150;
+
+                const reverbGain = audioContext.createGain();
+                reverbGain.gain.setValueAtTime(0, now + reverbDelay);
+                reverbGain.gain.linearRampToValueAtTime(volume * 0.1, now + reverbDelay + 0.1);
+                reverbGain.gain.exponentialRampToValueAtTime(0.001, now + reverbDelay + 1.0);
+
+                reverb.connect(reverbFilter);
+                reverbFilter.connect(reverbGain);
+                reverbGain.connect(audioContext.destination);
+                reverb.start(now + reverbDelay);
+                reverb.stop(now + reverbDelay + 1.0);
+            }
+        }
+
+        document.getElementById('soundBtn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            soundEnabled = !soundEnabled;
+            this.textContent = soundEnabled ? '🔊' : '🔇';
+            this.classList.toggle('muted', !soundEnabled);
+        });
+
+        // ============ 烟花系统 ============
+        const colors = [
+            '#ff6b6b', '#ffd93d', '#6bcf63', '#4ecdc4', '#a855f7',
+            '#ff8c42', '#98d8c8', '#ff69b4', '#00d9ff', '#ffeb3b',
+            '#e91e63', '#9c27b0', '#3f51b5', '#03a9f4', '#8bc34a',
+            '#ff5722', '#f44336', '#cddc39', '#00bcd4', '#ff9800',
+            '#e74c3c', '#9b59b6', '#3498db', '#1abc9c', '#f39c12'
+        ];
+
+        const sizeConfig = [
+            { name: 'tiny', particleCount: 25, particleSize: [1, 2.5], speed: [2, 4], sparkCount: 4 },
+            { name: 'small', particleCount: 45, particleSize: [1.5, 3.5], speed: [2.5, 5], sparkCount: 8 },
+            { name: 'medium', particleCount: 75, particleSize: [2, 5], speed: [3, 6.5], sparkCount: 14 },
+            { name: 'large', particleCount: 110, particleSize: [3, 7], speed: [4, 8], sparkCount: 22 },
+            { name: 'huge', particleCount: 160, particleSize: [4, 9], speed: [5, 10], sparkCount: 32 }
+        ];
+
+        function getRandomSize() {
+            const weights = [0.15, 0.28, 0.32, 0.18, 0.07];
+            const random = Math.random();
+            let sum = 0;
+            for (let i = 0; i < weights.length; i++) {
+                sum += weights[i];
+                if (random < sum) return { ...sizeConfig[i], index: i };
+            }
+            return { ...sizeConfig[2], index: 2 };
+        }
+
+        class Rocket {
+            constructor(x, targetY, size) {
+                this.x = x;
+                this.y = canvas.height + 10;
+                this.targetY = targetY;
+                this.size = size;
+                this.speed = 5 + size.index * 1.2 + Math.random() * 2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.trail = [];
+                this.exploded = false;
+                this.rocketSize = 2 + size.index * 0.4;
+                this.wobble = Math.random() * 0.5;
+                this.wobbleSpeed = 5 + Math.random() * 5;
+                this.time = 0;
+            }
+
+            update() {
+                this.time += 0.1;
+                this.trail.push({ x: this.x, y: this.y, alpha: 1, size: this.rocketSize * 0.5 });
+                
+                const maxTrail = 10 + this.size.index * 2;
+                if (this.trail.length > maxTrail) this.trail.shift();
+                
+                this.trail.forEach((point, i) => {
+                    point.alpha = (i / this.trail.length) * 0.8;
+                    point.size *= 0.95;
+                });
+
+                this.y -= this.speed;
+                this.x += Math.sin(this.time * this.wobbleSpeed) * this.wobble;
+
+                if (this.y <= this.targetY) {
+                    this.exploded = true;
+                    createExplosion(this.x, this.y, this.color, this.size);
+                    playExplosionSound(this.size.index);
+                }
+            }
+
+            draw() {
+                this.trail.forEach(point => {
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, point.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 180, 80, ${point.alpha})`;
+                    ctx.fill();
+                });
+
+                const gradient = ctx.createRadialGradient(
+                    this.x, this.y, 0,
+                    this.x, this.y, this.rocketSize * 2
+                );
+                gradient.addColorStop(0, '#fff');
+                gradient.addColorStop(0.3, '#ffd93d');
+                gradient.addColorStop(1, 'rgba(255, 150, 50, 0)');
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.rocketSize * 2, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.rocketSize, 0, Math.PI * 2);
+                ctx.fillStyle = '#fff';
+                ctx.fill();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color, size, type = 'normal') {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.type = type;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const [minSpeed, maxSpeed] = size.speed;
+                let speed;
+                
+                if (type === 'spark') {
+                    speed = Math.random() * 3 + 1;
+                } else if (type === 'core') {
+                    speed = (Math.random() * (maxSpeed - minSpeed) + minSpeed) * 0.3;
+                } else {
+                    speed = Math.random() * (maxSpeed - minSpeed) + minSpeed;
+                }
+                
+                this.velocity = {
+                    x: Math.cos(angle) * speed,
+                    y: Math.sin(angle) * speed
+                };
+                
+                this.alpha = 1;
+                this.decay = type === 'spark' ? 0.03 : (Math.random() * 0.01 + 0.005);
+                
+                const [minSize, maxSize] = size.particleSize;
+                if (type === 'spark') {
+                    this.size = Math.random() * 1.5 + 0.5;
+                } else if (type === 'core') {
+                    this.size = (Math.random() * (maxSize - minSize) + minSize) * 1.5;
+                } else {
+                    this.size = Math.random() * (maxSize - minSize) + minSize;
+                }
+                
+                this.gravity = type === 'spark' ? 0.08 : 0.03;
+                this.friction = 0.98;
+                this.twinkle = type === 'normal' && Math.random() > 0.6;
+                this.twinkleSpeed = 10 + Math.random() * 10;
+                this.time = Math.random() * 100;
+            }
+
+            update() {
+                this.time += 0.1;
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+                
+                if (this.type !== 'spark') {
+                    this.size *= 0.985;
+                }
+            }
+
+            draw() {
+                if (this.alpha <= 0) return;
+                
+                ctx.save();
+                let alpha = this.alpha;
+                
+                if (this.twinkle) {
+                    alpha *= 0.5 + 0.5 * Math.sin(this.time * this.twinkleSpeed);
+                }
+                
+                ctx.globalAlpha = Math.max(0, alpha);
+
+                const gradient = ctx.createRadialGradient(
+                    this.x, this.y, 0,
+                    this.x, this.y, this.size * 2
+                );
+                gradient.addColorStop(0, this.color);
+                gradient.addColorStop(0.4, this.color);
+                gradient.addColorStop(1, 'transparent');
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 0.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#fff';
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        let rockets = [];
+        let particles = [];
+
+        function createExplosion(x, y, color, size) {
+            const coreCount = Math.floor(size.particleCount * 0.15);
+            for (let i = 0; i < coreCount; i++) {
+                particles.push(new Particle(x, y, color, size, 'core'));
+            }
+
+            for (let i = 0; i < size.particleCount; i++) {
+                particles.push(new Particle(x, y, color, size));
+            }
+            
+            for (let i = 0; i < size.sparkCount; i++) {
+                particles.push(new Particle(x, y, '#fff', size, 'spark'));
+            }
+            
+            if (size.index >= 2 && Math.random() > 0.35) {
+                const color2 = colors[Math.floor(Math.random() * colors.length)];
+                const count = Math.floor(size.particleCount * 0.45);
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle(x, y, color2, size));
+                }
+            }
+            
+            if (size.index >= 4 && Math.random() > 0.4) {
+                const color3 = colors[Math.floor(Math.random() * colors.length)];
+                const count = Math.floor(size.particleCount * 0.35);
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle(x, y, color3, size));
+                }
+            }
+        }
+
+        function launchFirework(x, y) {
+            if (!isStarted) return;
+            const size = getRandomSize();
+            const rocket = new Rocket(x, y, size);
+            rockets.push(rocket);
+        }
+
+        function launchMultipleFireworks(x, y, count = 3) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const offsetX = x + (Math.random() - 0.5) * 120;
+                    const offsetY = y + (Math.random() - 0.5) * 60;
+                    launchFirework(offsetX, Math.max(100, Math.min(canvas.height * 0.7, offsetY)));
+                }, i * 100);
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(10, 10, 21, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            rockets = rockets.filter(rocket => !rocket.exploded);
+            rockets.forEach(rocket => {
+                rocket.update();
+                rocket.draw();
+            });
+
+            particles = particles.filter(p => p.alpha > 0.01);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        function autoFirework() {
+            if (!isStarted) {
+                setTimeout(autoFirework, 500);
+                return;
+            }
+            
+            const x = Math.random() * canvas.width * 0.7 + canvas.width * 0.15;
+            const y = Math.random() * canvas.height * 0.35 + canvas.height * 0.1;
+            launchFirework(x, y);
+            
+            const delay = 500 + Math.random() * 700;
+            setTimeout(autoFirework, delay);
+        }
+
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = (x - 60) + 'px';
+            ripple.style.top = (y - 60) + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 500);
+        }
+
+        function handleInteraction(x, y) {
+            if (!isStarted) return;
+            createRipple(x, y);
+            const count = 2 + Math.floor(Math.random() * 3);
+            launchMultipleFireworks(x, y, count);
+        }
+
+        startOverlay.addEventListener('click', function() {
+            initAudio();
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            this.style.opacity = '0';
+            this.style.transition = 'opacity 0.5s';
+            setTimeout(() => {
+                this.style.display = 'none';
+                isStarted = true;
+                autoFirework();
+                
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const x = Math.random() * canvas.width * 0.6 + canvas.width * 0.2;
+                        const y = Math.random() * canvas.height * 0.3 + canvas.height * 0.15;
+                        launchFirework(x, y);
+                    }, i * 200);
+                }
+            }, 500);
+        });
+
+        canvas.addEventListener('click', (e) => handleInteraction(e.clientX, e.clientY));
+
+        let isMouseDown = false;
+        canvas.addEventListener('mousedown', () => isMouseDown = true);
+        canvas.addEventListener('mouseup', () => isMouseDown = false);
+        canvas.addEventListener('mouseleave', () => isMouseDown = false);
+        
+        canvas.addEventListener('mousemove', (e) => {
+            if (isMouseDown && Math.random() > 0.65) {
+                launchFirework(e.clientX, e.clientY);
+            }
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            Array.from(e.touches).forEach(touch => {
+                handleInteraction(touch.clientX, touch.clientY);
+            });
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            Array.from(e.touches).forEach(touch => {
+                if (Math.random() > 0.55) {
+                    launchFirework(touch.clientX, touch.clientY);
+                }
+            });
+        }, { passive: false });
+    </script>
+</body>
+</html>
+```
